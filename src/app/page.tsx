@@ -97,7 +97,7 @@ export default function POSDashboard() {
 
   const calculateTotal = () => {
     return cart.reduce(
-      (total, item) => total + (item.product.sellingPrice || item.product.price) * item.quantity,
+      (total, item) => total + (item.product.sellingPrice || item.product.price || 0) * item.quantity,
       0
     );
   };
@@ -112,7 +112,7 @@ export default function POSDashboard() {
         cartItems: cart.map(item => ({
           name: item.product.name,
           quantity: item.quantity,
-          price: item.product.sellingPrice,
+          price: item.product.sellingPrice || item.product.price || 0,
           product: item.product._id,
         })),
         totalAmount: calculateTotal(),
@@ -316,11 +316,10 @@ export default function POSDashboard() {
                 <button
                   onClick={syncOfflineData}
                   disabled={syncStatus === 'syncing'}
-                  className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    syncStatus === 'syncing'
-                      ? 'bg-blue-400 text-white'
-                      : 'bg-blue-600 text-white hover:bg-blue-700'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-sm font-medium ${syncStatus === 'syncing'
+                    ? 'bg-blue-400 text-white'
+                    : 'bg-blue-600 text-white hover:bg-blue-700'
+                    }`}
                 >
                   {syncStatus === 'syncing' ? 'Syncing...' : 'Sync Data'}
                 </button>
@@ -378,22 +377,20 @@ export default function POSDashboard() {
                 <button
                   onClick={handleCompleteSale}
                   disabled={cart.length === 0}
-                  className={`w-full py-3 px-4 rounded-md font-medium text-white ${
-                    cart.length === 0
-                      ? 'bg-gray-400 cursor-not-allowed'
-                      : 'bg-blue-600 hover:bg-blue-700'
-                  }`}
+                  className={`w-full py-3 px-4 rounded-md font-medium text-white ${cart.length === 0
+                    ? 'bg-gray-400 cursor-not-allowed'
+                    : 'bg-blue-600 hover:bg-blue-700'
+                    }`}
                 >
                   Complete Sale
                 </button>
                 <button
                   onClick={clearCart}
                   disabled={cart.length === 0}
-                  className={`w-full py-3 px-4 rounded-md font-medium ${
-                    cart.length === 0
-                      ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
-                      : 'bg-red-100 text-red-700 hover:bg-red-200'
-                  }`}
+                  className={`w-full py-3 px-4 rounded-md font-medium ${cart.length === 0
+                    ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                    : 'bg-red-100 text-red-700 hover:bg-red-200'
+                    }`}
                 >
                   Clear Cart
                 </button>
